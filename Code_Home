@@ -1,0 +1,2304 @@
+kiosk_mode:
+  entity_settings:
+    - entity:
+        input_boolean.vollbild: 'on'
+      hide_header: true
+      hide_sidebar: true
+background:
+  opacity: 100
+  alignment: center
+  size: cover
+  repeat: repeat
+  attachment: fixed
+  image: /local/backgrounds/Dashboard_Background_251025_01.jpg
+sidebar:
+  hideTopMenu: false
+  hideHassSidebar: false
+  width:
+    desktop: 22
+  digitalClock: true
+  digitalClockWithSeconds: false
+  clock: false
+  date: true
+  dateFormat: dddd, DD.MM.YYYY
+  sidebarMenu:
+    - action: navigate
+      navigation_path: /dashboard-ipad/ipad_start
+      name: Home
+      active: true
+      icon: mdi:view-dashboard-outline
+    - action: navigate
+      navigation_path: /ipad-ug
+      name: Untergeschoss
+      active: false
+      icon: mdi:floor-plan
+    - action: navigate
+      navigation_path: /ipad-eg
+      name: Erdgeschoss
+      active: false
+      icon: mdi:floor-plan
+    - action: navigate
+      navigation_path: /ipad-og
+      name: Obergeschoss
+      active: false
+      icon: mdi:floor-plan
+    - action: navigate
+      navigation_path: /ipad-dg
+      name: Dachgeschoss
+      active: false
+      icon: mdi:floor-plan
+    - action: navigate
+      navigation_path: /ipad-ab
+      name: Aussenbereich
+      active: false
+      icon: mdi:floor-plan
+    - action: navigate
+      navigation_path: /ipad-ue
+      name: Übersichten
+      active: false
+      icon: mdi:view-grid-outline
+  style: |
+    :host {
+      background: linear-gradient(170deg, #FCFCFE 0%, #DDEBF4 100%) !important;
+      border-radius: 20px;
+      height: 759px !important; /* Höhe der Sidebar-Card */
+      width: 235px !important; /* Breite der Sidebar-Card */
+      margin-left: 15px;
+      margin-top: 15px; 
+      --sidebar-text-color: #FFFFFF;
+      box-shadow: inset 4px 4px 8px #FFFFFF, inset -4px -4px 8px #C4D0D8, 4px 8px 12px #91A09C;
+    }
+
+    #customSidebar {
+      z-index: 100 !important;
+    }
+
+    .sidebarMenu li {
+        background-color: transparent !important; /* Hintergrundfarbe des inaktiven Listenelements in der Seitenleiste */        
+        line-height: 30px !important; /* Zeilenhöhe der Listenelemente in der Seitenleiste */
+        color: #4398C3 !important; /* Textfarbe der Listenelemente in der Seitenleiste */
+        font-size: 15px !important;
+        font-family: poppins_regular;
+        margin-left: 1px;
+    }
+    .sidebarMenu li ha-icon {
+        color: #4398C3 !important; /* Textfarbe des Icons im inaktiven Listenelement */
+        --mdc-icon-size: 27px;
+        margin-right: -10px;
+    }
+    .sidebarMenu li.active {
+        background-color: #4398C3 !important; /* Hintergrundfarbe des aktiven Listenelements in der Seitenleiste */
+        border-radius: 10px !important; /* Setzt den Radius der Rahmen-Ecken des aktiven Listenelements */
+        color: #FFFFFF !important; /* Textfarbe des aktiven Listenelements */
+        font-family: poppins_bold;
+        margin-left: 1px;
+        /* width: 475px !important; */
+    }
+    /* div > ul > li.active > span {
+        color: #4398C3 !important;
+    }
+    div > ul.sidebarMenu > li.active::before {
+        background-color: #FFFFFF;
+    } */
+    .sidebarMenu li.active ha-icon {
+        color: #FFFFFF !important; /* Textfarbe des Icons im aktiven Listenelement */
+        --mdc-icon-size: 27px;
+        /* margin-right: 275px !important; */
+    }
+    .digitalClock {
+        color: #4398C3; !important; /* Textfarbe der digitalen Uhr */
+        font-size: 75px !important; /* Schriftgröße der digitalen Uhr */
+        font-family: poppins_light;
+        letter-spacing: -0.05vw !important;
+        text-align: center; /* Zentrierung des Textes der digitalen Uhr */
+        margin-top: 25px !important;
+    }
+    .date {
+        padding-top: 5px; /* Setzt den oberen Innenabstand des Datums */
+        color: #4398C3; /* Textfarbe des Datums */
+        font-family: poppins_regular;
+        /* opacity: 0.6; Setzt die Transparenz des Datums */
+        font-size: 14px; /* Schriftgröße des Datums */
+        text-align: center; /* Zentrierung des Textes des Datums */
+        /* letter-spacing: 0.04vw; Buchstabenabstand des Datums */
+    }
+    .bottom {
+        width: 90% !important; /* Setzt die Breite des unteren Bereichs */
+        margin-left: 10px !important;
+    }
+
+    div > ul {
+      border-top-color: #4398C3 !important;
+      border-bottom-color: #4398C3 !important;
+    }
+  bottomCard:
+    type: custom:vertical-stack-in-card
+    card_mod:
+      style: |
+        ha-card {
+          border: none; /* Entfernt den Rahmen der Karte */
+          background: transparent;
+          
+        }
+    cardOptions:
+      cards:
+        - type: picture-elements
+          image: /local/picture_elements/Sidebar Bottomcard.png
+          card_mod:
+            style: |
+              ha-card {
+                background: transparent;
+                border: none;
+                margin-top: 0px;
+              }
+          elements:
+            - type: image
+              entity: person.frank
+              title: Frank
+              image: /local/pictures/1x1_transparent.png
+              state_filter:
+                home: opacity(1)
+                not_home: opacity(0)
+              state_image:
+                home: /local/pictures/Avatar_Frank.png
+              style:
+                top: 37%
+                left: 11%
+                width: 42px
+                border-radius: 5px
+              card_mod:
+                style: |
+                  :host {
+                    box-shadow: {% if is_state('person.frank', 'home') %} 3px 3px 3px #ABBCB8 {% else %} none {% endif %};
+                  }
+            - type: image
+              entity: person.nicole
+              title: Nicole
+              image: /local/pictures/1x1_transparent.png
+              state_filter:
+                home: opacity(1)
+                not_home: opacity(0)
+              state_image:
+                home: /local/pictures/Avatar_Nicole.png
+              style:
+                top: 37.5%
+                left: 36%
+                width: 45px
+                border-radius: 5px
+              card_mod:
+                style: |
+                  :host {
+                    box-shadow: {% if is_state('person.nicole', 'home') %} 3px 3px 3px #ABBCB8 {% else %} none {% endif %};
+                  }
+            - type: image
+              entity: person.frank
+              title: Frank
+              image: /local/pictures/1x1_transparent.png
+              state_filter:
+                home: opacity(0)
+                not_home: opacity(1)
+              state_image:
+                not_home: /local/pictures/Avatar_Frank.png
+              style:
+                top: 37%
+                left: 62%
+                width: 42px
+                border-radius: 5px
+              card_mod:
+                style: |
+                  :host {
+                    box-shadow: {% if is_state('person.frank', 'not_home') %} 2px 2px 2px #ABBCB8 {% else %} none {% endif %};
+                  }
+            - type: image
+              entity: person.nicole
+              title: Nicole
+              image: /local/pictures/1x1_transparent.png
+              state_filter:
+                home: opacity(0)
+                not_home: opacity(1)
+              state_image:
+                not_home: /local/pictures/Avatar_Nicole.png
+              style:
+                top: 37.5%
+                left: 87%
+                width: 45px
+                border-radius: 5px
+              card_mod:
+                style: |
+                  :host {
+                    box-shadow: {% if is_state('person.nicole', 'not_home') %} 3px 3px 3px #ABBCB8 {% else %} none {% endif %};
+            - type: custom:button-card
+              entity: sensor.greeting
+              show_name: false
+              show_state: true
+              show_icon: true
+              icon: '[[[ return entity.attributes.icon; ]]]'
+              styles:
+                grid:
+                  - grid-template-areas: '"i s"'
+                  - grid-template-columns: min-content 1fr
+                icon:
+                  - width: 28px
+                  - color: |
+                      [[[
+                        const s = entity.state;
+                        if (s === "Guten Abend") return "#FF6A13";
+                        if (s === "Gute Nacht") return "#3D3879";
+                        if (s === "Guten Morgen") return "#FF6A13";
+                        return "#FFCD00";
+                      ]]]
+                state:
+                  - justify-self: start
+                  - margin: 5px
+                  - color: '#8A8CC8'
+                  - font-family: poppins_medium
+                  - font-size: 14px
+                card:
+                  - background: transparent
+                  - border: none
+                  - width: 160px
+              style:
+                left: 64%
+                top: 78%
+            - type: custom:button-card
+              entity: input_boolean.vollbild
+              tap_action:
+                action: toggle
+              show_state: false
+              show_name: false
+              show_icon: false
+              styles:
+                card:
+                  - background: transparent
+                  - border: none
+                  - width: 160px
+                  - height: 60px
+              style:
+                left: 50%
+                top: 78%
+    cardStyle: |
+      :host {
+        width: 200px !important; /* Setzt die Breite des Hosts auf 100% */
+      }
+      ha-card {
+        border: none; /* Entfernt den Rahmen der Karte */
+        background: transparent; /* Setzt den Hintergrund der Karte auf transparent */
+        overflow: visible;
+        width: 111%;
+        margin-left: -10px;
+        margin-top: -10px;
+      }
+views:
+  - title: Home
+    type: sections
+    icon: mdi:home
+    path: ipad_start
+    theme: sections_gap
+    background:
+      opacity: 100
+      alignment: center
+      size: cover
+      repeat: repeat
+      attachment: fixed
+      image:
+        media_content_id: media-source://image_upload/ecaa2e7b811988ea67af75f05fb91507
+        media_content_type: image/jpeg
+        metadata:
+          title: Dashboard_Background_251025_01.jpg
+          thumbnail: /api/image/serve/ecaa2e7b811988ea67af75f05fb91507/256x256
+          media_class: image
+          children_media_class: null
+          navigateIds:
+            - {}
+            - media_content_type: app
+              media_content_id: media-source://image_upload
+    cards: []
+    max_columns: 2
+    sections:
+      - type: grid
+        cards:
+          - type: custom:clock-weather-card
+            entity: weather.muenstermaifeld
+            temperature_sensor: sensor.wetterstation_temperatur
+            humidity_sensor: sensor.wetterstation_luftfeuchtigkeit
+            forecast_rows: 5
+            hide_clock: true
+            hide_date: true
+            show_humidity: true
+            weather_icon_type: fill
+            animated_icon: true
+            card_mod:
+              style: >
+                ha-card {
+                  background: linear-gradient(130deg, #632F89 0%, #4F256D 100%);
+                  font-family: poppins_regular;
+                  height: 370px !important;
+                  width: 440px;
+                  border-radius: 20px;
+                  box-shadow: inset 4px 4px 8px #7939A7, inset -4px -4px 8px #3A1B51, 4px 8px 12px #91A09C;
+                  color: white;
+                  margin-top: -15px;
+                  margin-left: -8px;
+                }    ha-card > div > clock-weather-card-today >
+                  clock-weather-card-today-right >
+                  clock-weather-card-today-right-wrap >
+                  clock-weather-card-today-right-wrap-center { 
+                    font-size: 60px;
+                    font-family: poppins_regular;
+                    margin-top: 20px !important;
+                }    ha-card > div > clock-weather-card-today >
+
+                clock-weather-card-today-left { }  ha-card > div >
+                clock-weather-card-today
+
+                > clock-weather-card-today-right >
+                clock-weather-card-today-right-wrap >
+
+                clock-weather-card-today-right-wrap-top {
+                  font-size: 18px !important;
+                  font-family: poppins_regular;
+                }  ha-card > div > clock-weather-card-forecast {
+                  margin-top: 50px !important;
+                } ha-card > div > clock-weather-card-forecast >
+
+                clock-weather-card-forecast-row:nth-child(1) >
+                forecast-temperature-bar >
+
+                forecast-temperature-bar-range >
+                forecast-temperature-bar-current-indicator
+
+                > forecast-temperature-bar-current-indicator-dot {
+                  background-color: #FFFFFF;
+                  --border-width: none;
+                }
+          - type: custom:gap-card
+            height: 2
+          - square: false
+            type: grid
+            cards:
+              - type: custom:button-card
+                name: Türschloss
+                label: Hauseingang
+                show_label: true
+                show_icon: true
+                tap_action:
+                  action: perform-action
+                  perform_action: lock.unlock
+                  target:
+                    device_id:
+                      - 3f81b50b12095b69a783f34c9a11980a
+                hold_action:
+                  action: perform-action
+                  perform_action: lock.lock
+                  target:
+                    device_id:
+                      - 3f81b50b12095b69a783f34c9a11980a
+                entity: lock.eingangstur
+                state:
+                  - value: locked
+                    icon: mdi:lock-outline
+                    styles:
+                      card:
+                        - background: |
+                            linear-gradient(130deg, #FCFCFE 0%, #DDEBF4 100%)
+                        - box-shadow: >
+                            inset 4px 4px 8px #FFFFFF, inset -4px -4px 8px
+                            #C4D0D8, 4px 8px 12px #91A09C
+                      icon:
+                        - color: '#4398C3'
+                      name:
+                        - color: '#4398C3'
+                      custom_fields:
+                        state:
+                          - color: '#4398C3'
+                      label:
+                        - color: '#4398C3'
+                  - value: unlocked
+                    icon: mdi:lock-open-variant-outline
+                    styles:
+                      card:
+                        - background: |
+                            linear-gradient(130deg, #4398C3 0%, #3380A5 100%)
+                        - box-shadow: >
+                            inset 4px 4px 8px #4CAEDF, inset -4px -4px 8px
+                            #2E6B89, 4px 8px 12px #91A09C
+                      icon:
+                        - color: '#FFFFFF'
+                      name:
+                        - color: '#FFFFFF'
+                      custom_fields:
+                        state:
+                          - color: '#FFFFFF'
+                      label:
+                        - color: '#FFFFFF'
+                  - operator: default
+                    icon: mdi:lock-alert-outline
+                    styles:
+                      card:
+                        - background: |
+                            linear-gradient(130deg, #EAEAEA 0%, #CDCDCD 100%)
+                        - box-shadow: >
+                            inset 4px 4px 8px #FFFFFF, inset -4px -4px 8px
+                            #AFAFAF, 4px 8px 12px #91A09C
+                        - opacity: 0.6
+                      icon:
+                        - color: '#8E8E8E'
+                      name:
+                        - color: '#8E8E8E'
+                      label:
+                        - color: '#8E8E8E'
+                      custom_fields:
+                        state:
+                          - color: '#8E8E8E'
+                styles:
+                  card:
+                    - padding: 20px 20px 20px 20px
+                    - height: 176px
+                    - border-radius: 20px
+                    - border: none
+                    - width: 210px
+                  grid:
+                    - grid-template-areas: |
+                        "i custom_icon"
+                        "l l"
+                        "n state"
+                    - grid-template-columns: 1fr min-content
+                    - grid-template-rows: 1fr min-content min-content
+                  label:
+                    - justify-self: start
+                    - font-family: poppins_regular
+                    - font-size: 14px
+                    - margin-top: 25px
+                    - margin-bottom: '-5px'
+                    - opacity: '0.8'
+                  name:
+                    - justify-self: start
+                    - font-size: 20px
+                    - font-family: poppins_regular
+                    - margin-bottom: '-10px'
+                  icon:
+                    - width: 42px
+                    - height: 42px
+                  img_cell:
+                    - justify-self: start
+                    - align-self: start
+                    - width: 45px
+                    - height: 45px
+                  custom_fields:
+                    custom_icon:
+                      - justify-self: end
+                    state:
+                      - justify-self: end
+                      - margin-top: 10px
+                      - font-size: 20px
+                      - font-family: poppins_regular
+                custom_fields:
+                  custom_icon: |
+                    [[[
+                      const s = entity?.state;
+                      const isOn = s === "unlocked";
+                      const src = isOn
+                        ? "/local/icons/toggleswitch.on.svg"
+                        : "/local/icons/toggleswitch.off.svg";  // default auch für unknown/unavailable/…
+                      return `<img src="${src}" style="width:40px;height:40px;" />`;
+                    ]]]
+                  state: |
+                    [[[
+                      const s = entity?.state;
+                      if (s === "unlocked") return "AUF";
+                      if (s === "locked") return "ZU";
+                      return "NAN";
+                    ]]]
+              - type: custom:button-card
+                entity: switch.aussenbereich_poolpumpe
+                name: Poolpumpe
+                label: Garten
+                show_label: true
+                show_icon: false
+                show_entity_picture: false
+                tap_action:
+                  action: toggle
+                hold_action:
+                  action: more-info
+                state:
+                  - value: 'off'
+                    styles:
+                      card:
+                        - background: 'linear-gradient(130deg, #FCFCFE 0%, #DDEBF4 100%)'
+                        - box-shadow: >
+                            inset 4px 4px 8px #FFFFFF, inset -4px -4px 8px
+                            #C4D0D8, 4px 8px 12px #91A09C
+                      name:
+                        - color: '#4398C3'
+                      label:
+                        - color: '#4398C3'
+                      custom_fields:
+                        state:
+                          - color: '#4398C3'
+                  - value: 'on'
+                    styles:
+                      card:
+                        - background: 'linear-gradient(130deg, #4398C3 0%, #3880A5 100%)'
+                        - box-shadow: >
+                            inset 4px 4px 8px #4CAEDF, inset -4px -4px 8px
+                            #2E6B89, 4px 8px 12px #91A09C
+                      name:
+                        - color: '#FFFFFF'
+                      label:
+                        - color: '#FFFFFF'
+                      custom_fields:
+                        state:
+                          - color: '#FFFFFF'
+                  - operator: default
+                    styles:
+                      card:
+                        - background: |
+                            linear-gradient(130deg, #EAEAEA 0%, #CDCDCD 100%)
+                        - box-shadow: >
+                            inset 4px 4px 8px #FFFFFF, inset -4px -4px 8px
+                            #AFAFAF, 4px 8px 12px #91A09C
+                        - opacity: 0.6
+                      icon:
+                        - color: '#8E8E8E'
+                      name:
+                        - color: '#8E8E8E'
+                      label:
+                        - color: '#8E8E8E'
+                      custom_fields:
+                        state:
+                          - color: '#8E8E8E'
+                styles:
+                  card:
+                    - padding: 20px 20px 20px 20px
+                    - height: 176px
+                    - border-radius: 20px
+                    - border: none
+                    - width: 212px
+                    - margin-left: 4px
+                  grid:
+                    - grid-template-areas: '"pump_stack custom_icon" "l l" "n state"'
+                    - grid-template-columns: 1fr min-content
+                    - grid-template-rows: 1fr min-content min-content
+                  label:
+                    - justify-self: start
+                    - font-family: poppins_regular
+                    - font-size: 14px
+                    - margin-top: 25px
+                    - margin-bottom: '-5px'
+                    - opacity: '0.8'
+                  name:
+                    - justify-self: start
+                    - font-size: 20px
+                    - font-family: poppins_regular
+                  custom_fields:
+                    pump_stack:
+                      - justify-self: start
+                      - align-self: start
+                      - width: 45px
+                      - height: 45px
+                    custom_icon:
+                      - justify-self: end
+                    state:
+                      - justify-self: end
+                      - margin-top: 10px
+                      - font-size: 20px
+                      - font-family: poppins_regular
+                custom_fields:
+                  pump_stack: |
+                    [[[
+                      const s = entity?.state;
+
+                      // OFF eigenes Bild
+                      if (s === "off") {
+                        return `<img src="/local/icons/pump-off.svg" style="width:45px;height:45px;" />`;
+                      }
+
+                      // UNAVAILABLE / UNKNOWN / sonstige Nicht-ON States eigenes Bild
+                      if (s !== "on") {
+                        return `<img src="/local/icons/pump-unavailable.svg" style="width:45px;height:45px;" />`;
+                      }
+
+                      // ON: bottom + top übereinander, top rotiert
+                      return `
+                        <div class="pump-stack">
+                          <img class="bottom" src="/local/icons/pump-on-bottom.svg" style="width:45px;height:45px;" />
+                          <img class="top spin" src="/local/icons/pump-on-top.svg" style="width:45px;height:45px;" />
+                        </div>
+                      `;
+                    ]]]
+                  custom_icon: |
+                    [[[
+                      const on = entity?.state === "on";
+                      const src = on ? "/local/icons/toggleswitch.on.svg" : "/local/icons/toggleswitch.off.svg";
+                      return `<img src="${src}" style="width:40px;" />`;
+                    ]]]
+                  state: |
+                    [[[
+                      const s = entity?.state;
+                      if (s === "on") return "AN";
+                      if (s === "off") return "AUS";
+                      return "NAN";
+                    ]]]
+                extra_styles: |
+                  @keyframes pumpSpin360 {
+                    from { transform: rotate(0deg); }
+                    to   { transform: rotate(360deg); }
+                  }
+
+                  .pump-stack{
+                    position: relative;
+                    width: 40px;
+                    height: 40px;
+                  }
+                  .pump-stack img{
+                    position: absolute;
+                    inset: 0;
+                    width: 40px;
+                    height: 40px;
+                    object-fit: contain;
+                  }
+                  .pump-stack img.top.spin{
+                    animation: pumpSpin360 1.1s linear infinite;
+                    transform-origin: 50% 50%;
+                  }
+            columns: 2
+            card_mod:
+              style: |
+                :host {
+                  position: relative;
+                  left: -8px;
+                }
+          - type: custom:gap-card
+            height: 2
+          - square: false
+            type: grid
+            cards:
+              - type: custom:button-card
+                entity: sensor.heizung_brenner_illuminance
+                name: Brenner
+                label: Heizungsanlage
+                show_label: true
+                show_state: false
+                show_icon: true
+                tap_action:
+                  action: more-info
+                triggers_update:
+                  - binary_sensor.heizung_brenner_storung_5min
+                  - sensor.heizung_anlage_power
+                state:
+                  - operator: template
+                    value: |
+                      [[[
+                        return states['binary_sensor.heizung_brenner_storung_5min']?.state === 'on';
+                      ]]]
+                    icon: mdi:fire-alert
+                    styles:
+                      card:
+                        - animation: >-
+                            neumo-opacity-glow 1.5s ease-in-out infinite
+                            alternate
+                        - background: 'linear-gradient(130deg, #C34355 0%, #A53846 100%)'
+                        - box-shadow: >
+                            inset 4px 4px 8px #DF4C5F, inset -4px -4px 8px
+                            #892E34, 4px 8px 12px #91A09C
+                      icon:
+                        - color: '#FFFFFF'
+                      name:
+                        - color: '#FFFFFF'
+                      label:
+                        - color: '#FFFFFF'
+                      custom_fields:
+                        state:
+                          - color: '#FFFFFF'
+                  - operator: template
+                    value: |
+                      [[[
+                        const s = states['sensor.heizung_anlage_power']?.state;
+                        const e = Number(s);
+                        if (s === 'unknown' || s === 'unavailable' || Number.isNaN(e)) return false;
+                        if (states['binary_sensor.heizung_brenner_storung_5min']?.state === 'on') return false;
+                        return e > 200;
+                      ]]]
+                    icon: mdi:fire
+                    styles:
+                      card:
+                        - background: 'linear-gradient(130deg, #4398C3 0%, #3880A5 100%)'
+                        - box-shadow: >
+                            inset 4px 4px 8px #4DB0DD, inset -4px -4px 8px
+                            #2E6B89, 4px 8px 12px #91A09C
+                      icon:
+                        - animation: >
+                            icon-scale-pulse 1.5s ease-in-out infinite
+                            alternate, icon-color-pulse-pumpe 0.5s ease-in-out
+                            infinite alternate
+                      name:
+                        - color: '#FFFFFF'
+                      label:
+                        - color: '#FFFFFF'
+                      custom_fields:
+                        state:
+                          - color: '#FFFFFF'
+                  - operator: template
+                    value: |
+                      [[[
+                        const s = states['sensor.heizung_anlage_power']?.state;
+                        const e = Number(s);
+                        if (s === 'unknown' || s === 'unavailable' || Number.isNaN(e)) return false;
+                        if (states['binary_sensor.heizung_brenner_storung_5min']?.state === 'on') return false;
+                        return e <= 200;
+                      ]]]
+                    icon: mdi:fire
+                    styles:
+                      card:
+                        - background: 'linear-gradient(130deg, #FCFCFE 0%, #DDEBF4 100%)'
+                        - box-shadow: >
+                            inset 4px 4px 8px #FFFFFF, inset -4px -4px 8px
+                            #C9D3E0, 4px 8px 12px #91A09C
+                      icon:
+                        - color: '#4398C3'
+                      name:
+                        - color: '#4398C3'
+                      label:
+                        - color: '#4398C3'
+                      custom_fields:
+                        state:
+                          - color: '#4398C3'
+                        custom_icon:
+                          - color: '#B1B6C1'
+                  - operator: default
+                    icon: mdi:fire-alert
+                    styles:
+                      card:
+                        - background: |
+                            linear-gradient(130deg, #EAEAEA 0%, #CDCDCD 100%)
+                        - box-shadow: >
+                            inset 4px 4px 8px #FFFFFF, inset -4px -4px 8px
+                            #AFAFAF, 4px 8px 12px #91A09C
+                        - opacity: 0.6
+                      icon:
+                        - color: '#8E8E8E'
+                      name:
+                        - color: '#8E8E8E'
+                      label:
+                        - color: '#8E8E8E'
+                      custom_fields:
+                        state:
+                          - color: '#8E8E8E'
+                        custom_icon:
+                          - color: '#8E8E8E'
+                styles:
+                  card:
+                    - padding: 20px 20px 20px 20px
+                    - height: 176px
+                    - width: 210px
+                    - border-radius: 20px
+                    - border: none
+                  grid:
+                    - grid-template-areas: |
+                        "i custom_icon"
+                        "l l"
+                        "n state"
+                    - grid-template-columns: 1fr min-content
+                    - grid-template-rows: 1fr min-content min-content
+                  label:
+                    - justify-self: start
+                    - font-family: poppins_regular
+                    - font-size: 14px
+                    - margin-top: 25px
+                    - margin-bottom: '-5px'
+                    - opacity: '0.8'
+                  name:
+                    - justify-self: start
+                    - font-size: 20px
+                    - font-family: poppins_regular
+                    - margin-bottom: '-10px'
+                  icon:
+                    - width: 45px
+                    - height: 45px
+                  img_cell:
+                    - justify-self: start
+                    - align-self: start
+                    - width: 45px
+                    - height: 45px
+                    - margin-left: '-5px'
+                  custom_fields:
+                    custom_icon:
+                      - justify-self: end
+                    state:
+                      - justify-self: end
+                      - margin-top: 10px
+                      - font-size: 20px
+                      - font-family: poppins_regular
+                custom_fields:
+                  custom_icon: |
+                    [[[
+                      const state = entity?.state;
+
+                      const stoerung5 = states['binary_sensor.heizung_brenner_storung_5min']?.state === 'on';
+
+                      const es = states['sensor.heizung_anlage_power']?.state;
+                      const e = Number(es);
+
+                      // Zustand 4: FEHLER/FALLBACK -> toggleswitch.off.svg
+                      if (
+                        state === 'unknown' || state === 'unavailable' ||
+                        es === 'unknown' || es === 'unavailable' ||
+                        Number.isNaN(e)
+                      ) {
+                        return `
+                          <img
+                            src="/local/icons/toggleswitch.off.svg"
+                            style="width:40px;height:40px;"
+                          />
+                        `;
+                      }
+
+                      // Zustand 1: STÖRUNG (erst nach 5 Minuten) -> toggleswitch.off.svg
+                      if (stoerung5) {
+                        return `
+                          <img
+                            src="/local/icons/toggleswitch.off.svg"
+                            style="width:40px;height:40px;"
+                          />
+                        `;
+                      }
+
+                      // Zustand 3/4: BETRIEB / AUS  (SVG statt mdi toggle icons)
+                      const src = e > 200 ? '/local/icons/toggleswitch.on.svg' : '/local/icons/toggleswitch.off.svg';
+
+                      return `
+                        <img
+                          src="${src}"
+                          style="width:40px;height:40px;"
+                        />
+                      `;
+                    ]]]
+                  _style_inject: |
+                    [[[
+                      return `
+                        <style>
+                          @keyframes icon-color-pulse-pumpe {
+                            0%   { color: #E3C343; }   /* gelb */
+                            100% { color: #C34355; }   /* rot  */
+                          }
+                        </style>
+                      `;
+                    ]]]
+                  state: |
+                    [[[
+                      const state = entity?.state;
+                      const v = Number(state);
+
+                      const stoerung5 = states['binary_sensor.heizung_brenner_storung_5min']?.state === 'on';
+
+                      const es = states['sensor.heizung_anlage_power']?.state;
+                      const e = Number(es);
+
+                      if (state === 'unknown' || state === 'unavailable' || Number.isNaN(v) || es === 'unknown' || es === 'unavailable' || Number.isNaN(e)) {
+                        return 'FEHLER';
+                      }
+                      if (stoerung5) {
+                        return 'STOPP';
+                      }
+                      
+                      if (e > 200) {
+                        return 'BETRIEB';
+                      }
+                      return 'AUS';
+                    ]]]
+                card_mod:
+                  style: |
+                    @keyframes neumo-opacity-glow {
+                      0% {
+                        box-shadow:
+                          inset 4px 4px 8px #DF4C5F,
+                          inset -4px -4px 8px #892E34,
+                          4px 8px 12px #91A09C;
+                      }
+                      50% {
+                        box-shadow:
+                          inset 4px 4px 8px #DF4C5F,
+                          inset -4px -4px 8px #892E34,
+                          4px 8px 12px #91A09C;
+                        opacity: 0.25;
+                      }
+                      100% {
+                        box-shadow:
+                          inset 4px 4px 8px #DF4C5F,
+                          inset -4px -4px 8px #892E34,
+                          4px 8px 12px #91A09C;
+                      }
+                    }
+                    @keyframes icon-scale-pulse {
+                      0% { transform: scale(1.0); }
+                      50% { transform: scale(1.15); }
+                      100% { transform: scale(1.0); }
+                    }
+              - type: custom:button-card
+                entity: cover.garage_tor
+                name: Tor
+                label: Garage
+                show_label: true
+                icon: mdi:garage-variant
+                tap_action:
+                  action: call-service
+                  service: cover.toggle
+                  target:
+                    entity_id: cover.garage_tor
+                hold_action:
+                  action: more-info
+                variables:
+                  display_state: |
+                    [[[
+                      // Logik zur Bestimmung des Zustands: 100% = AUF, 0% = ZU, sonst FÄHRT
+                      const pos = entity?.attributes?.current_position;
+                      return pos === 100 ? 'AUF' : (pos === 0 ? 'ZU' : 'FÄHRT');
+                    ]]]
+                state:
+                  - operator: template
+                    value: '[[[ return variables.display_state === "FÄHRT"; ]]]'
+                    styles:
+                      card:
+                        - background: 'linear-gradient(130deg, #C35355 0%, #A53846 100%)'
+                        - animation: >-
+                            neumo-opacity-glow 1.5s ease-in-out infinite
+                            alternate
+                        - box-shadow: >
+                            inset 4px 4px 8px #D95A69, inset -4px -4px 8px
+                            #7E2A35, 4px 8px 12px #91A09C
+                      icon:
+                        - color: '#FFFFFF'
+                      name:
+                        - color: '#FFFFFF'
+                      label:
+                        - color: '#FFFFFF'
+                      custom_fields:
+                        state:
+                          - color: '#FFFFFF'
+                  - value: closed
+                    icon: mdi:garage-variant
+                    styles:
+                      card:
+                        - background: 'linear-gradient(130deg, #FCFCFE 0%, #DDEBF4 100%)'
+                        - box-shadow: >
+                            inset 4px 4px 8px #FFFFFF, inset -4px -4px 8px
+                            #C9D3E0, 4px 8px 12px #91A09C
+                      icon:
+                        - color: '#4398C3'
+                      name:
+                        - color: '#4398C3'
+                      label:
+                        - color: '#4398C3'
+                      custom_fields:
+                        state:
+                          - color: '#4398C3'
+                  - value: open
+                    icon: mdi:garage-open-variant
+                    styles:
+                      card:
+                        - background: 'linear-gradient(130deg, #4398C3 0%, #3880A5 100%)'
+                        - box-shadow: >
+                            inset 4px 4px 8px #4DB0DD, inset -4px -4px 8px
+                            #2E6A89, 4px 8px 12px #91A09C
+                      icon:
+                        - color: '#FFFFFF'
+                      name:
+                        - color: '#FFFFFF'
+                      label:
+                        - color: '#FFFFFF'
+                      custom_fields:
+                        state:
+                          - color: '#FFFFFF'
+                  - operator: default
+                    icon: mdi:garage-alert-variant
+                    styles:
+                      card:
+                        - background: |
+                            linear-gradient(130deg, #EAEAEA 0%, #CDCDCD 100%)
+                        - box-shadow: >
+                            inset 4px 4px 8px #FFFFFF, inset -4px -4px 8px
+                            #AFAFAF, 4px 8px 12px #91A09C
+                        - opacity: 0.6
+                      icon:
+                        - color: '#8E8E8E'
+                      name:
+                        - color: '#8E8E8E'
+                      label:
+                        - color: '#8E8E8E'
+                      custom_fields:
+                        state:
+                          - color: '#8E8E8E'
+                        custom_icon:
+                          - color: '#8E8E8E'
+                styles:
+                  card:
+                    - padding: 20px 20px 20px 20px
+                    - height: 176px
+                    - border-radius: 20px
+                    - border: none
+                    - width: 210px
+                    - margin-left: 4px
+                  grid:
+                    - grid-template-areas: |
+                        "i custom_icon"
+                        "l l"
+                        "n state"
+                    - grid-template-columns: 1fr min-content
+                    - grid-template-rows: 1fr min-content min-content
+                  label:
+                    - justify-self: start
+                    - font-family: poppins_regular
+                    - font-size: 14px
+                    - margin-top: 25px
+                    - margin-bottom: '-5px'
+                    - opacity: '0.8'
+                  name:
+                    - justify-self: start
+                    - font-size: 20px
+                    - font-family: poppins_regular
+                    - margin-bottom: '-10px'
+                  icon:
+                    - width: 45px
+                    - height: 45px
+                  img_cell:
+                    - justify-self: start
+                    - align-self: start
+                    - width: 45px
+                    - height: 45px
+                    - margin-top: '-2px'
+                  custom_fields:
+                    custom_icon:
+                      - justify-self: end
+                    state:
+                      - justify-self: end
+                      - margin-top: 10px
+                      - font-size: 20px
+                      - font-family: poppins_regular
+                custom_fields:
+                  custom_icon: |
+                    [[[
+                      const isBad = !entity || entity.state === "unavailable" || entity.state === "unknown";
+                      if (isBad) {
+                        return `<img src="/local/icons/toggleswitch.off.svg" style="width:40px;height:40px;" />`;
+                      }
+
+                      const isClosed =
+                        entity.state === "closed" ||
+                        (entity.attributes.current_position ?? 100) < 100;
+
+                      const src = isClosed
+                        ? "/local/icons/toggleswitch.off.svg"
+                        : "/local/icons/toggleswitch.on.svg";
+
+                      return `<img src="${src}" style="width:40px;height:40px;" />`;
+                    ]]]
+                  state: |
+                    [[[
+                      return (!entity || entity.state === "unavailable" || entity.state === "unknown")
+                        ? "FEHLER"
+                        : variables.display_state;
+                    ]]]
+                card_mod:
+                  style: |
+                    @keyframes neumo-opacity-glow {
+                      0% {
+                        box-shadow:
+                          inset 4px 4px 8px #DF4C5F,
+                          inset -4px -4px 8px #892E34,
+                          4px 8px 12px #91A09C;
+                      }
+                      50% {
+                        box-shadow:
+                          inset 4px 4px 8px #DF4C5F,
+                          inset -4px -4px 8px #892E34,
+                          4px 8px 12px #91A09C;
+                        opacity: 0.25;
+                      }
+                      100% {
+                        box-shadow:
+                          inset 4px 4px 8px #DF4C5F,
+                          inset -4px -4px 8px #892E34,
+                          4px 8px 12px #91A09C;
+                      }
+                    }
+            columns: 2
+            card_mod:
+              style: |
+                :host {
+                  position: relative;
+                  left: -8px;
+                }
+      - type: grid
+        cards:
+          - square: false
+            type: grid
+            cards:
+              - type: vertical-stack
+                cards:
+                  - type: custom:button-card
+                    name: Solar
+                    card_mod:
+                      style: |
+                        ha-card {
+                          margin-top: -15px !important;
+                        }
+                    icon: mdi:solar-power-variant-outline
+                    entity: sensor.solar_gesamtleistung
+                    tap_action:
+                      action: more-info
+                    hold_action:
+                      action: call-service
+                      service: switch.toggle
+                      target:
+                        device_id: b53d555dee496b801f244134eef03b75
+                    custom_fields:
+                      bar: |
+                        [[[
+                          const st = entity?.state ?? 'unknown';
+                          const isBad = (st === 'unknown' || st === 'unavailable');
+                          const max = 800;
+                          if (isBad) return `<div style="height:25px"></div>`;
+                          const val = parseFloat(st);
+                          if (isNaN(val)) return `<div style="height:25px"></div>`;
+                          const width = Math.max(0, Math.min((val * 100) / max, 100));
+                          const color = "#43C37A";
+                          return `
+                            <div style="background:#C0DCEB; border-radius:5px; height:25px; width:100%; overflow:hidden;">
+                              <div style="background:${color}; height:25px; width:${width}%;">
+                              </div>
+                            </div>
+                          `;
+                        ]]]
+                      prod: |
+                        [[[
+                          const st = entity?.state ?? 'unknown';
+                          if (st === "unknown" || st === "unavailable" || isNaN(parseFloat(st))) return "AUS";
+                          return Math.round(parseFloat(st)) + " W";
+                        ]]]
+                      percent: |
+                        [[[
+                          const st = entity?.state ?? 'unknown';
+                          const max = 800;
+                          if (st === "unknown" || st === "unavailable" || isNaN(parseFloat(st))) return "0 %";
+                          const pct = Math.round(Math.min(100, Math.max(0, (parseFloat(st) / max) * 100)));
+                          return pct + " %";
+                        ]]]
+                    styles:
+                      custom_fields:
+                        bar:
+                          - justify-self: start
+                          - width: 100%
+                          - height: 25px
+                          - margin-bottom: 2px
+                        prod:
+                          - justify-self: end
+                          - font-family: poppins_regular
+                          - font-size: 20px
+                          - margin-bottom: '-10px'
+                          - color: |
+                              [[[
+                                const st = entity?.state ?? 'unknown';
+                                return (st === "unknown" || st === "unavailable") ? "#4398C3" : "#FFFFFF";
+                              ]]]
+                        percent:
+                          - justify-self: end
+                          - align-self: start
+                          - font-family: poppins_regular
+                          - font-size: 20px
+                          - color: |
+                              [[[
+                                const st = entity?.state ?? 'unknown';
+                                return (st === "unknown" || st === "unavailable") ? "#4398C3" : "#FFFFFF";
+                              ]]]
+                      card:
+                        - height: 176px
+                        - padding: 20px 20px 20px 20px
+                        - border-radius: 20px
+                        - border: none
+                        - width: 212px
+                        - background: |
+                            [[[
+                              const st = entity?.state ?? 'unknown';
+                              return (st === "unknown" || st === "unavailable")
+                                ? "linear-gradient(130deg, #FCFCFE 0%, #DDEBF4 100%)"
+                                : "linear-gradient(130deg, #4398C3 0%, #3880A5 100%)";
+                            ]]]
+                        - box-shadow: |
+                            [[[
+                              const st = entity?.state ?? 'unknown';
+                              return (st === "unknown" || st === "unavailable")
+                                ? 'inset 4px 4px 8px #FFFFFF, inset -4px -4px 8px #C4D0D8, 4px 8px 12px #91A09C'
+                                : 'inset 4px 4px 8px #4CAEDF, inset -4px -4px 8px #2E6B89, 4px 8px 12px #91A09C';
+                            ]]]
+                      grid:
+                        - grid-template-areas: |
+                            "i percent"
+                            "bar bar"
+                            "n prod"
+                        - grid-template-columns: 1fr min-content
+                        - grid-template-rows: 1fr min-content min-content
+                      name:
+                        - justify-self: start
+                        - font-size: 20px
+                        - font-family: poppins_regular
+                        - padding: 10px 0
+                        - margin-bottom: '-10px'
+                        - color: |
+                            [[[
+                              const st = entity?.state ?? 'unknown';
+                              return (st === "unknown" || st === "unavailable") ? "#8F92C8" : "#FFFFFF";
+                            ]]]
+                      icon:
+                        - width: 42px
+                        - height: 42px
+                        - color: |
+                            [[[
+                              const st = entity?.state ?? 'unknown';
+                              return (st === "unknown" || st === "unavailable") ? "#8F92C8" : "#FFFFFF";
+                            ]]]
+                      img_cell:
+                        - justify-self: start
+                        - align-self: start
+                        - width: 45px
+                        - height: 45px
+                  - type: custom:gap-card
+                    height: 2
+                  - type: custom:button-card
+                    name: Energie
+                    icon: mdi:meter-electric-outline
+                    entity: sensor.power_consumption
+                    tap_action:
+                      action: more-info
+                    custom_fields:
+                      bar: |
+                        [[[
+                          var state = parseFloat(entity.state);
+                          var max = 3650;
+                          if (isNaN(state)) return `<div style="height:25px"></div>`;
+                          var width = Math.max(0, Math.min(state * 100 / max, 100));
+                          return `
+                            <div style="background:#C0DCEB; border-radius:5px; height:25px; width:100%; overflow:hidden;">
+                              <div style="background:#C34355; height:25px; width:${width}%;"></div>
+                            </div>
+                          `;
+                        ]]]
+                      prod: |
+                        [[[
+                          if (entity.state === "unknown") return "--";
+                          return Math.round(entity.state) + " W";
+                        ]]]
+                      percent: |
+                        [[[
+                          const st = entity?.state ?? 'unknown';
+                          const max = 3650;
+                          if (st === "unknown" || st === "unavailable" || isNaN(parseFloat(st))) return "0 %";
+                          const pct = Math.round(Math.min(100, Math.max(0, (parseFloat(st) / max) * 100)));
+                          return pct + " %";
+                        ]]]
+                    styles:
+                      custom_fields:
+                        bar:
+                          - justify-self: start
+                          - width: 100%
+                          - height: 25px
+                          - margin-bottom: 2px
+                        prod:
+                          - justify-self: end
+                          - font-family: poppins_regular
+                          - font-size: 20px
+                          - margin-bottom: '-10px'
+                          - color: |
+                              [[[
+                                const st = entity?.state ?? 'unknown';
+                                return (st === "unknown" || st === "unavailable") ? "#4398C3" : "#FFFFFF";
+                              ]]]
+                        percent:
+                          - justify-self: end
+                          - align-self: start
+                          - font-family: poppins_regular
+                          - font-size: 20px
+                          - color: |
+                              [[[
+                                const st = entity?.state ?? 'unknown';
+                                return (st === "unknown" || st === "unavailable") ? "#4398C3" : "#FFFFFF";
+                              ]]]
+                      card:
+                        - height: 176px
+                        - padding: 20px 20px 20px 20px
+                        - border-radius: 20px
+                        - border: none
+                        - width: 212px
+                        - background: |
+                            [[[
+                              if (entity.state === "unknown" || Number(entity.state) <= 1) {
+                                return "linear-gradient(130deg, #FCFCFE 0%, #DDEBF4 100%)";
+                              } else {
+                                return "linear-gradient(130deg, #4398C3 0%, #3380A5 100%)";
+                              }
+                            ]]]
+                        - box-shadow: |
+                            [[[
+                              if (entity.state === "unknown" || Number(entity.state) <= 1) {
+                                return 'inset 4px 4px 8px #FFFFFF, inset -4px -4px 8px #C4D0D8, 4px 8px 12px #91A09C';
+                              } else {
+                                return 'inset 4px 4px 8px #4CAEDF, inset -4px -4px 8px #2E6B89, 4px 8px 12px #91A09C';
+                              }
+                            ]]]
+                      grid:
+                        - grid-template-areas: |
+                            "i percent"
+                            "bar bar"
+                            "n prod"
+                        - grid-template-columns: 1fr min-content
+                        - grid-template-rows: 1fr min-content min-content
+                      name:
+                        - justify-self: start
+                        - font-size: 20px
+                        - font-family: poppins_regular
+                        - padding: 10px 0
+                        - margin-bottom: '-10px'
+                        - color: |
+                            [[[
+                              if (entity.state === "unknown" || Number(entity.state) <= 1) {
+                                return "#4398C3";
+                              } else {
+                                return "#FFFFFF";
+                              }
+                            ]]]
+                      icon:
+                        - width: 43px
+                        - height: 43px
+                        - color: |
+                            [[[
+                              if (entity.state === "unknown" || Number(entity.state) <= 1) {
+                                return "#4398C3";
+                              } else {
+                                return "#FFFFFF";
+                              }
+                            ]]]
+                      img_cell:
+                        - justify-self: start
+                        - align-self: start
+                        - width: 45px
+                        - height: 45px
+                  - type: custom:gap-card
+                    height: 2
+                  - type: vertical-stack
+                    cards:
+                      - type: custom:vertical-stack-in-card
+                        cards:
+                          - type: custom:button-card
+                            name: Übersicht
+                            show_name: true
+                            show_label: false
+                            show_state: false
+                            styles:
+                              name:
+                                - justify-self: start
+                                - color: '#4398C3'
+                                - font-family: poppins_medium
+                                - font-size: 17px
+                                - margin-left: 10px
+                                - margin-top: '-5px'
+                              card:
+                                - background: transparent
+                                - border: none
+                          - type: custom:button-card
+                            entity: sensor.lights_on
+                            tap_action:
+                              action: navigate
+                              navigation_path: /ipad-leuchten
+                            card_mod:
+                              style: |
+                                ha-card {
+                                  border-radius: 10px !important;
+                                }
+                            name: Leuchten
+                            icon: |
+                              [[[
+                                return (entity.state === "Alle AUS") ? "mdi:lightbulb-outline" : "mdi:lightbulb-on-outline";
+                              ]]]
+                            show_name: true
+                            show_state: true
+                            styles:
+                              grid:
+                                - grid-template-areas: '"i n" "i s"'
+                                - grid-template-columns: min-content 1fr
+                                - grid-template-rows: min-content 1fr
+                              icon:
+                                - width: 28px
+                                - color: |
+                                    [[[
+                                      return (entity.state === "Alle AUS") ? "#4398C3" : "#FFFFFF";
+                                    ]]]
+                              img_cell:
+                                - height: 30px
+                                - width: 30px
+                              name:
+                                - justify-self: start
+                                - color: |
+                                    [[[
+                                      return (entity.state === "Alle AUS") ? "#4398C3" : "#FFFFFF";
+                                    ]]]
+                                - font-family: poppins_regular
+                                - font-size: 15px
+                                - margin-left: 10px
+                              state:
+                                - justify-self: start
+                                - font-family: poppins_regular
+                                - font-size: 13px
+                                - margin-left: 10px
+                                - color: |
+                                    [[[
+                                      return (entity.state === "Alle AUS") ? "#4398C3" : "#FFFFFF";
+                                    ]]]
+                              card:
+                                - padding: 2px 0px 2px 7px
+                                - background: |
+                                    [[[
+                                      return (entity.state === "Alle AUS") ? "transparent" : "linear-gradient(100deg, #4398C3 0%, #3880A5 100%)";
+                                    ]]]
+                                - border: none
+                          - type: custom:button-card
+                            entity: sensor.window_open
+                            card_mod:
+                              style: |
+                                ha-card {
+                                  border-radius: 10px !important;
+                                  margin-top: 2px;
+                                }
+                            name: Fenster
+                            icon: |
+                              [[[
+                                return (entity.state === "Alle ZU") ? "mdi:window-closed-variant" : "mdi:window-open-variant";
+                              ]]]
+                            show_name: true
+                            show_state: true
+                            styles:
+                              grid:
+                                - grid-template-areas: '"i n" "i s"'
+                                - grid-template-columns: min-content 1fr
+                                - grid-template-rows: min-content 1fr
+                              icon:
+                                - width: 26px
+                                - color: |
+                                    [[[
+                                      return (entity.state === "Alle ZU") ? "#4398C3" : "#FFFFFF";
+                                    ]]]
+                              img_cell:
+                                - height: 30px
+                                - width: 30px
+                              name:
+                                - justify-self: start
+                                - color: |
+                                    [[[
+                                      return (entity.state === "Alle ZU") ? "#4398C3" : "#FFFFFF";
+                                    ]]]
+                                - font-family: poppins_regular
+                                - font-size: 15px
+                                - margin-left: 10px
+                              state:
+                                - justify-self: start
+                                - font-family: poppins_regular
+                                - font-size: 13px
+                                - margin-left: 10px
+                                - color: |
+                                    [[[
+                                      return (entity.state === "Alle ZU") ? "#4398C3" : "#FFFFFF";
+                                    ]]]
+                              card:
+                                - padding: 2px 0px 2px 7px
+                                - background: |
+                                    [[[
+                                      return (entity.state === "Alle ZU") ? "transparent" : "linear-gradient(100deg, #4398C3 0%, #3880A5 100%)";
+                                    ]]]
+                                - border: none
+                          - type: custom:button-card
+                            entity: sensor.battery_empty
+                            card_mod:
+                              style: |
+                                ha-card {
+                                  border-radius: 10px !important;
+                                  margin-top: 2px;
+                                }
+                            name: Batterie
+                            icon: |
+                              [[[
+                                return (entity.state === "Alle OK") ? "mdi:battery-high" : "mdi:battery-alert-variant-outline";
+                              ]]]
+                            show_name: true
+                            show_state: true
+                            styles:
+                              grid:
+                                - grid-template-areas: '"i n" "i s"'
+                                - grid-template-columns: min-content 1fr
+                                - grid-template-rows: min-content 1fr
+                              icon:
+                                - width: 26px
+                                - color: |
+                                    [[[
+                                      return (entity.state === "Alle OK") ? "#4398C3" : "#FFFFFF";
+                                    ]]]
+                              img_cell:
+                                - height: 30px
+                                - width: 30px
+                              name:
+                                - justify-self: start
+                                - color: |
+                                    [[[
+                                      return (entity.state === "Alle OK") ? "#4398C3" : "#FFFFFF";
+                                    ]]]
+                                - font-family: poppins_regular
+                                - font-size: 15px
+                                - margin-left: 10px
+                              state:
+                                - justify-self: start
+                                - font-family: poppins_regular
+                                - font-size: 13px
+                                - margin-left: 10px
+                                - color: |
+                                    [[[
+                                      return (entity.state === "Alle OK") ? "#4398C3" : "#FFFFFF";
+                                    ]]]
+                              card:
+                                - padding: 2px 0px 2px 7px
+                                - background: |
+                                    [[[
+                                      return (entity.state === "Alle OK") ? "transparent" : "linear-gradient(100deg, #C35355 0%, #A53846 100%)";
+                                    ]]]
+                                - border: none
+                          - type: custom:gap-card
+                            height: 10
+                          - type: divider
+                            style:
+                              background: '#4398C3'
+                              height: 1px
+                              opacity: '0.8'
+                          - type: custom:gap-card
+                            height: 4
+                          - type: custom:button-card
+                            name: Umwelt
+                            show_name: true
+                            show_label: false
+                            show_state: false
+                            styles:
+                              name:
+                                - justify-self: start
+                                - color: '#4398C3'
+                                - font-family: poppins_medium
+                                - font-size: 17px
+                                - margin-left: 10px
+                              card:
+                                - background: transparent
+                                - border: none
+                          - type: custom:button-card
+                            entity: sensor.cochem_mosel_wasserstand
+                            card_mod:
+                              style: |
+                                ha-card {
+                                  border-radius: 10px !important;
+                                }
+                            name: Pegel Cochem
+                            icon: mdi:waves-arrow-up
+                            show_name: true
+                            show_state: true
+                            styles:
+                              grid:
+                                - grid-template-areas: '"i n" "i s"'
+                                - grid-template-columns: min-content 1fr
+                                - grid-template-rows: min-content 1fr
+                              icon:
+                                - width: 28px
+                                - color: |
+                                    [[[
+                                      return (Number(entity.state) > 599) ? "#FFFFFF" : "#4398C3";
+                                    ]]]
+                              img_cell:
+                                - height: 30px
+                                - width: 30px
+                              name:
+                                - justify-self: start
+                                - color: |
+                                    [[[
+                                      return (Number(entity.state) > 599) ? "#FFFFFF" : "#4398C3";
+                                    ]]]
+                                - font-family: poppins_regular
+                                - font-size: 15px
+                                - margin-left: 10px
+                              state:
+                                - justify-self: start
+                                - font-family: poppins_regular
+                                - font-size: 13px
+                                - margin-left: 10px
+                                - color: |
+                                    [[[
+                                      return (Number(entity.state) > 599) ? "#FFFFFF" : "#4398C3";
+                                    ]]]
+                              card:
+                                - padding: 2px 0px 2px 7px
+                                - background: |
+                                    [[[
+                                      if (Number(entity.state) > 630) {
+                                        return "linear-gradient(100deg,#C34355 0%,#A53846 100%)";
+                                      } else if (Number(entity.state) > 599) {
+                                        return "linear-gradient(100deg,#E3C343 0%,#C6AA3B 100%)";
+                                      } else {
+                                        return "transparent";
+                                      }
+                                    ]]]
+                                - border: none
+                          - type: custom:button-card
+                            entity: binary_sensor.wetterstation_regen
+                            card_mod:
+                              style: |
+                                ha-card {
+                                  border-radius: 10px !important;
+                                  margin-top: 2px;
+                                }
+                            name: Niederschlag
+                            icon: |
+                              [[[
+                                return (entity.state === "off") ? "mdi:weather-cloudy" : "mdi:weather-pouring";
+                              ]]]
+                            show_name: true
+                            show_state: true
+                            styles:
+                              grid:
+                                - grid-template-areas: '"i n" "i s"'
+                                - grid-template-columns: min-content 1fr
+                                - grid-template-rows: min-content 1fr
+                              icon:
+                                - width: 28px
+                                - color: |
+                                    [[[
+                                      return (entity.state === "on") ? "#FFFFFF" : "#4398C3";
+                                    ]]]
+                              img_cell:
+                                - height: 30px
+                                - width: 30px
+                              name:
+                                - justify-self: start
+                                - color: |
+                                    [[[
+                                      return (entity.state === "on") ? "#FFFFFF" : "#4398C3";
+                                    ]]]
+                                - font-family: poppins_regular
+                                - font-size: 15px
+                                - margin-left: 10px
+                              state:
+                                - justify-self: start
+                                - font-family: poppins_regular
+                                - font-size: 13px
+                                - margin-left: 10px
+                                - color: |
+                                    [[[
+                                      return (entity.state === "on") ? "#FFFFFF" : "#4398C3";
+                                    ]]]
+                              card:
+                                - padding: 2px 0px 2px 7px
+                                - background: |
+                                    [[[
+                                      return (entity.state === "on") ? "linear-gradient(100deg, #4398C3 0%, #3880A5 100%)" : "transparent";
+                                    ]]]
+                                - border: none
+                        card_mod:
+                          style: |
+                            ha-card {
+                              border-radius: 20px;
+                              border: none;
+                              padding: 15px;
+                              background: linear-gradient(150deg, #FCFCFE 0%, #DDEBF4 100%);
+                              box-shadow: inset 4px 4px 8px #FFFFFF, inset -4px -4px 8px #C4D0D8, 4px 8px 12px #91A09C;
+                              width: 212px;
+                              height: 370px;
+                              overflow: visible;
+                            }
+              - type: vertical-stack
+                cards:
+                  - type: custom:vertical-stack-in-card
+                    cards:
+                      - type: custom:button-card
+                        name: Müllabfuhr
+                        show_name: true
+                        show_label: false
+                        show_state: false
+                        styles:
+                          name:
+                            - justify-self: start
+                            - color: '#4398C3'
+                            - font-family: poppins_medium
+                            - font-size: 17px
+                            - margin-left: 10px
+                            - margin-top: '-5px'
+                          card:
+                            - background: transparent
+                            - border: none
+                      - type: custom:button-card
+                        entity: sensor.bioabfall
+                        card_mod:
+                          style: |
+                            ha-card {
+                              border-radius: 10px !important;
+                            }
+                        name: Bioabfall
+                        icon: mdi:flower
+                        show_name: true
+                        show_state: true
+                        styles:
+                          grid:
+                            - grid-template-areas: '"i n" "i s"'
+                            - grid-template-columns: min-content 1fr
+                            - grid-template-rows: min-content 1fr
+                          icon:
+                            - width: 28px
+                            - color: |
+                                [[[
+                                  const hot = ['Heute','Morgen'].includes(entity.state);
+                                  return hot ? '#FFFFFF' : '#4398C3';
+                                ]]]
+                          img_cell:
+                            - height: 30px
+                            - width: 30px
+                          name:
+                            - justify-self: start
+                            - font-family: poppins_regular
+                            - font-size: 15px
+                            - margin-left: 10px
+                            - color: |
+                                [[[
+                                  const hot = ['Heute','Morgen'].includes(entity.state);
+                                  return hot ? '#FFFFFF' : '#4398C3';
+                                ]]]
+                          state:
+                            - justify-self: start
+                            - font-family: poppins_regular
+                            - font-size: 13px
+                            - margin-left: 10px
+                            - color: |
+                                [[[
+                                  const hot = ['Heute','Morgen'].includes(entity.state);
+                                  return hot ? '#FFFFFF' : '#4398C3';
+                                ]]]
+                          card:
+                            - padding: 2px 0px 2px 7px
+                            - border: none
+                            - background: |
+                                [[[
+                                  const hot = ['Heute','Morgen'].includes(entity.state);
+                                  return hot ? 'linear-gradient(100deg, #9C8265 0%, #7E6A52 100%)' : 'transparent';
+                                ]]]
+                      - type: custom:button-card
+                        entity: sensor.verpackungen
+                        name: Verpackungen
+                        icon: mdi:recycle
+                        show_name: true
+                        show_state: true
+                        card_mod:
+                          style: |
+                            ha-card {
+                              border-radius: 10px !important;
+                              margin-top: 2px;
+                            }
+                        styles:
+                          grid:
+                            - grid-template-areas: '"i n" "i s"'
+                            - grid-template-columns: min-content 1fr
+                            - grid-template-rows: min-content 1fr
+                          icon:
+                            - width: 28px
+                            - color: |
+                                [[[
+                                  const hot = ['Heute','Morgen'].includes(entity.state);
+                                  return hot ? '#FFFFFF' : '#4398C3';
+                                ]]]
+                          img_cell:
+                            - height: 30px
+                            - width: 30px
+                          name:
+                            - justify-self: start
+                            - font-family: poppins_regular
+                            - font-size: 15px
+                            - margin-left: 10px
+                            - color: |
+                                [[[
+                                  const hot = ['Heute','Morgen'].includes(entity.state);
+                                  return hot ? '#FFFFFF' : '#4398C3';
+                                ]]]
+                          state:
+                            - justify-self: start
+                            - font-family: poppins_regular
+                            - font-size: 13px
+                            - margin-left: 10px
+                            - color: |
+                                [[[
+                                  const hot = ['Heute','Morgen'].includes(entity.state);
+                                  return hot ? '#FFFFFF' : '#4398C3';
+                                ]]]
+                          card:
+                            - padding: 2px 0px 2px 7px
+                            - border: none
+                            - background: |
+                                [[[
+                                  const hot = ['Heute','Morgen'].includes(entity.state);
+                                  return hot ? 'linear-gradient(100deg, #E3C343 0%, #C6AA3B 100%)' : 'transparent';
+                                ]]]
+                      - type: custom:button-card
+                        entity: sensor.papier
+                        name: Papier
+                        icon: mdi:newspaper
+                        show_name: true
+                        show_state: true
+                        card_mod:
+                          style: |
+                            ha-card {
+                              border-radius: 10px !important;
+                              margin-top: 2px;
+                            }
+                        styles:
+                          grid:
+                            - grid-template-areas: '"i n" "i s"'
+                            - grid-template-columns: min-content 1fr
+                            - grid-template-rows: min-content 1fr
+                          icon:
+                            - width: 28px
+                            - color: |
+                                [[[
+                                  const hot = ['Heute','Morgen'].includes(entity.state);
+                                  return hot ? '#FFFFFF' : '#4398C3';
+                                ]]]
+                          img_cell:
+                            - height: 30px
+                            - width: 30px
+                          name:
+                            - justify-self: start
+                            - font-family: poppins_regular
+                            - font-size: 15px
+                            - margin-left: 10px
+                            - color: |
+                                [[[
+                                  const hot = ['Heute','Morgen'].includes(entity.state);
+                                  return hot ? '#FFFFFF' : '#4398C3';
+                                ]]]
+                          state:
+                            - justify-self: start
+                            - font-family: poppins_regular
+                            - font-size: 13px
+                            - margin-left: 10px
+                            - color: |
+                                [[[
+                                  const hot = ['Heute','Morgen'].includes(entity.state);
+                                  return hot ? '#FFFFFF' : '#4398C3';
+                                ]]]
+                          card:
+                            - padding: 2px 0px 2px 7px
+                            - border: none
+                            - background: |
+                                [[[
+                                  const hot = ['Heute','Morgen'].includes(entity.state);
+                                  return hot ? 'linear-gradient(100deg, #4398C3 0%, #3880A5 100%)' : 'transparent';
+                                ]]]
+                      - type: custom:button-card
+                        entity: sensor.restmull
+                        name: Restmüll
+                        icon: mdi:dump-truck
+                        show_name: true
+                        show_state: true
+                        card_mod:
+                          style: |
+                            ha-card {
+                              border-radius: 10px !important;
+                              margin-top: 2px;
+                            }
+                        styles:
+                          grid:
+                            - grid-template-areas: '"i n" "i s"'
+                            - grid-template-columns: min-content 1fr
+                            - grid-template-rows: min-content 1fr
+                          icon:
+                            - width: 28px
+                            - color: |
+                                [[[
+                                  const hot = ['Heute','Morgen'].includes(entity.state);
+                                  return hot ? '#FFFFFF' : '#4398C3';
+                                ]]]
+                          img_cell:
+                            - height: 30px
+                            - width: 30px
+                          name:
+                            - justify-self: start
+                            - font-family: poppins_regular
+                            - font-size: 15px
+                            - margin-left: 10px
+                            - color: |
+                                [[[
+                                  const hot = ['Heute','Morgen'].includes(entity.state);
+                                  return hot ? '#FFFFFF' : '#4398C3';
+                                ]]]
+                          state:
+                            - justify-self: start
+                            - font-family: poppins_regular
+                            - font-size: 13px
+                            - margin-left: 10px
+                            - color: |
+                                [[[
+                                  const hot = ['Heute','Morgen'].includes(entity.state);
+                                  return hot ? '#FFFFFF' : '#4398C3';
+                                ]]]
+                          card:
+                            - padding: 2px 0px 2px 7px
+                            - border: none
+                            - background: |
+                                [[[
+                                  const hot = ['Heute','Morgen'].includes(entity.state);
+                                  return hot ? 'linear-gradient(100deg, #8F9AA5 0%, #778089 100%)' : 'transparent';
+                                ]]]
+                      - type: custom:gap-card
+                        height: 10
+                      - type: divider
+                        style:
+                          background: '#4398C3'
+                          height: 1px
+                          opacity: '0.8'
+                      - type: custom:gap-card
+                        height: 4
+                      - type: custom:button-card
+                        name: Tanken / Heizöl
+                        show_name: true
+                        show_label: false
+                        show_state: false
+                        styles:
+                          name:
+                            - justify-self: start
+                            - color: '#4398C3'
+                            - font-family: poppins_medium
+                            - font-size: 17px
+                            - margin-left: 10px
+                          card:
+                            - background: transparent
+                            - border: none
+                      - type: custom:button-card
+                        entity: sensor.aral_moselstrasse_1_super_e10
+                        name: ARAL Karden
+                        show_entity_picture: true
+                        show_icon: false
+                        show_state: true
+                        entity_picture: /local/icons/aral_logo.png
+                        styles:
+                          grid:
+                            - grid-template-areas: '"i n" "i s"'
+                            - grid-template-columns: min-content 1fr
+                          img_cell:
+                            - height: 30px
+                            - width: 30px
+                            - border-radius: 7px
+                          entity_picture:
+                            - width: 28px
+                            - height: 28px
+                          name:
+                            - justify-self: start
+                            - color: '#4398C3'
+                            - font-family: poppins_regular
+                            - margin-left: 10px
+                            - font-size: 15px
+                          state:
+                            - justify-self: start
+                            - font-size: 13px
+                            - font-family: poppins_regular
+                            - color: '#4398C3'
+                            - margin-left: 10px
+                          card:
+                            - padding: 2px 0px 2px 7px
+                            - background: transparent
+                            - border: none
+                      - type: custom:button-card
+                        entity: sensor.budget_oil_roeserstrasse_15_super_e10
+                        card_mod:
+                          style: |
+                            ha-card {
+                              margin-top: 2px;
+                            }
+                        name: Kaifenheim
+                        entity_picture: /local/icons/budgetoil_logo.png
+                        show_entity_picture: true
+                        show_icon: false
+                        show_name: true
+                        show_label: false
+                        show_state: true
+                        styles:
+                          grid:
+                            - grid-template-areas: '"i n" "i s"'
+                            - grid-template-columns: min-content 1fr
+                          icon:
+                            - width: 28px
+                          img_cell:
+                            - height: 30px
+                            - width: 30px
+                            - border-radius: 7px
+                          name:
+                            - justify-self: start
+                            - color: '#4398C3'
+                            - font-family: poppins_regular
+                            - margin-left: 10px
+                            - font-size: 15px
+                          state:
+                            - justify-self: start
+                            - font-size: 13px
+                            - font-family: poppins_regular
+                            - color: '#4398C3'
+                            - margin-left: 10px
+                          card:
+                            - padding: 2px 0px 2px 7px
+                            - background: transparent
+                            - border: none
+                      - type: custom:button-card
+                        entity: sensor.raiffeisen_hunsruck_moselufer_37_super_e10
+                        card_mod:
+                          style: |
+                            ha-card {
+                              margin-top: 2px;
+                            }
+                        name: Burgen
+                        entity_picture: /local/icons/raiffeisen_logo.png
+                        show_entity_picture: true
+                        show_icon: false
+                        show_name: true
+                        show_label: false
+                        show_state: true
+                        styles:
+                          grid:
+                            - grid-template-areas: '"i n" "i s"'
+                            - grid-template-columns: min-content 1fr
+                          icon:
+                            - width: 28px
+                          img_cell:
+                            - height: 30px
+                            - width: 30px
+                            - border-radius: 7px
+                          name:
+                            - justify-self: start
+                            - color: '#4398C3'
+                            - font-family: poppins_regular
+                            - margin-left: 10px
+                            - font-size: 15px
+                          state:
+                            - justify-self: start
+                            - font-size: 13px
+                            - font-family: poppins_regular
+                            - color: '#4398C3'
+                            - margin-left: 10px
+                          card:
+                            - padding: 2px 0px 2px 7px
+                            - background: transparent
+                            - border: none
+                      - type: custom:button-card
+                        entity: sensor.heizoelpreis_aktuell
+                        card_mod:
+                          style: |
+                            ha-card {
+                              margin-top: 2px;
+                            }
+                        name: Heizöl
+                        tap_action:
+                          action: more-info
+                        show_icon: true
+                        icon: mdi:barrel-outline
+                        show_name: true
+                        show_label: false
+                        show_state: true
+                        styles:
+                          grid:
+                            - grid-template-areas: '"i n" "i s"'
+                            - grid-template-columns: min-content 1fr
+                          icon:
+                            - width: 28px
+                            - color: '#4398C3'
+                          img_cell:
+                            - height: 30px
+                            - width: 30px
+                          name:
+                            - justify-self: start
+                            - color: '#4398C3'
+                            - font-family: poppins_regular
+                            - margin-left: 10px
+                            - font-size: 15px
+                          state:
+                            - justify-self: start
+                            - font-size: 13px
+                            - font-family: poppins_regular
+                            - color: '#4398C3'
+                            - margin-left: 10px
+                          card:
+                            - padding: 2px 0px 2px 7px
+                            - background: transparent
+                            - border: none
+                    card_mod:
+                      style: |
+                        ha-card {
+                          border-radius: 20px;
+                          border: none;
+                          padding: 15px;
+                          background: linear-gradient(160deg, #FCFCFE 0%, #DDEBF4 100%);
+                          box-shadow: inset 4px 4px 8px #FFFFFF, inset -4px -4px 8px #C4D0D8, 4px 8px 12px #91A09C;
+                          width: 212px;
+                          height: 562px;
+                          margin-left: 5px;
+                          overflow: visible;
+                          margin-top: -15px;
+                        }
+                  - type: custom:gap-card
+                    height: 2
+                  - type: custom:button-card
+                    entity: input_boolean.briefkasten
+                    state_display: |
+                      [[[ return (entity.state === 'on') ? 'Post' : 'Leer'; ]]]
+                    show_state: true
+                    name: Briefkasten
+                    icon: mdi:email-outline
+                    card_mod:
+                      style: |
+                        ha-card {
+                          border-radius: 20px !important;
+                        }
+                    styles:
+                      grid:
+                        - grid-template-areas: '"i n" "i s"'
+                        - grid-template-columns: min-content 1fr
+                        - grid-template-rows: min-content 1fr
+                      icon:
+                        - width: 35px
+                        - color: '#FFFFFF'
+                      img_cell:
+                        - height: 45px
+                        - width: 45px
+                        - margin-left: 8px
+                        - border-radius: 10px
+                        - box-shadow: '2px 2px 4px #91A09C'
+                        - background: |
+                            [[[
+                              return (entity.state === 'on') ? '#E3C343' : '#632F89';
+                            ]]]
+                      name:
+                        - justify-self: start
+                        - margin-top: 10px
+                        - color: |
+                            [[[
+                              return (entity.state === 'on') ? '#FFFFFF' : '#4398C3';
+                            ]]]
+                        - font-family: poppins_regular
+                        - font-size: 20px
+                        - margin-left: 12px
+                      state:
+                        - justify-self: start
+                        - font-family: poppins_regular
+                        - font-size: 14px
+                        - opacity: '0.8'
+                        - margin-left: 12px
+                        - margin-top: '-10px'
+                        - color: |
+                            [[[
+                              return (entity.state === 'on') ? '#FFFFFF' : '#4398C3';
+                            ]]]
+                      card:
+                        - padding: 7px
+                        - height: 80px
+                        - width: 212px
+                        - margin-left: 4px
+                        - box-shadow: |
+                            [[[
+                              return (entity.state === 'on')
+                                ? 'inset 4px 4px 8px #4CAEDF, inset -4px -4px 8px #2E6B89, 4px 8px 12px #91A09C'
+                                : 'inset 4px 4px 8px #FFFFFF, inset -4px -4px 8px #C4D0D8, 4px 8px 12px #91A09C';
+                            ]]]       
+                        - overflow: visible
+                        - background: |
+                            [[[
+                              return (entity.state === 'on')
+                                ? 'linear-gradient(110deg, #4398C3 0%, #3880A5 100%)'
+                                : 'linear-gradient(110deg, #FCFCFE 0%, #DDEBF4 100%)';
+                            ]]]
+                        - border: none
+                  - type: custom:gap-card
+                    height: 2
+                  - type: custom:button-card
+                    entity: alarm_control_panel.hmip_alarm_control_panel
+                    state_display: >
+                      [[[ return (entity.state === 'disarmed') ? 'AUS' :
+                      'SCHARF'; ]]]
+                    show_state: true
+                    name: Alarmpanel
+                    icon: mdi:shield-home-outline
+                    tap_action:
+                      action: navigate
+                      navigation_path: /ipad-alarm
+                    card_mod:
+                      style: |
+                        ha-card {
+                          border-radius: 20px !important;
+                        }
+                    styles:
+                      grid:
+                        - grid-template-areas: '"i n" "i s"'
+                        - grid-template-columns: min-content 1fr
+                        - grid-template-rows: min-content 1fr
+                      icon:
+                        - width: 35px
+                        - color: '#FFFFFF'
+                      img_cell:
+                        - height: 45px
+                        - width: 45px
+                        - margin-left: 8px
+                        - border-radius: 10px
+                        - box-shadow: '2px 2px 4px #91A09C'
+                        - background: |
+                            [[[
+                              return (entity.state === 'disarmed') ? '#632F89' : '#C34355';
+                            ]]]
+                      name:
+                        - justify-self: start
+                        - margin-top: 10px
+                        - color: |
+                            [[[
+                              return (entity.state === 'disarmed') ? '#4398C3' : '#FFFFFF';
+                            ]]]
+                        - font-family: poppins_regular
+                        - font-size: 20px
+                        - margin-left: 12px
+                      state:
+                        - justify-self: start
+                        - font-family: poppins_regular
+                        - font-size: 14px
+                        - opacity: '0.8'
+                        - margin-left: 12px
+                        - margin-top: '-10px'
+                        - color: |
+                            [[[
+                              return (entity.state === 'disarmed') ? '#4398C3' : '#FFFFFF';
+                            ]]]
+                      card:
+                        - padding: 7px
+                        - height: 80px
+                        - width: 212px
+                        - margin-left: 6px
+                        - box-shadow: |
+                            [[[
+                              return (entity.state === 'disarmed')          
+                                ? 'inset 4px 4px 8px #FFFFFF, inset -4px -4px 8px #C4D0D8, 4px 8px 12px #91A09C'
+                                : 'inset 4px 4px 8px #4CAEDF, inset -4px -4px 8px #2E6B89, 4px 8px 12px #91A09C';
+                            ]]]   
+                        - overflow: visible
+                        - background: |
+                            [[[
+                              return (entity.state === 'disarmed')
+                                ? 'linear-gradient(110deg, #FCFCFE 0%, #DDEBF4 100%)'
+                                : 'linear-gradient(110deg, #4398C3 0%, #3880A5 100%)';
+                            ]]]
+                        - border: none
+            columns: 2
+            card_mod:
+              style: |
+                :host {
+                  position: relative;
+                  left: -5px;
+                }
+          - type: custom:auto-reload-card
+            delay_in_minute: 360
